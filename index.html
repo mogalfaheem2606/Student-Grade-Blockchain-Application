@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Grade Blockchain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Grade Blockchain</h1>
+            <p class="subtitle">A secure, tamper-evident ledger for academic records using blockchain technology</p>
+        </header>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="studentId">Student ID</label>
+                <input type="number" id="studentId" placeholder="Enter student ID" />
+            </div>
+            <div class="input-group">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" placeholder="Enter full name" />
+            </div>
+            <div class="input-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" placeholder="Enter subject" />
+            </div>
+            <div class="input-group">
+                <label for="grade">Grade</label>
+                <input type="text" id="grade" placeholder="Enter grade (A-F)" />
+            </div>
+            
+            <div class="button-group">
+                <button id="addGradeBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Add Grade
+                </button>
+                <button id="deleteLastBtn" class="warning">
+                    <i class="fas fa-trash-alt"></i>
+                    Delete Last
+                </button>
+                <button id="validateBtn" class="secondary">
+                    <i class="fas fa-check-circle"></i>
+                    Validate
+                </button>
+                <button id="resetBtn" class="danger">
+                    <i class="fas fa-redo-alt"></i>
+                    Reset
+                </button>
+                <button id="exportBtn" class="secondary">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div id="blockchain"></div>
+            
+            <div class="sidebar">
+                <div id="status">
+                    <div class="status-icon">⏳</div>
+                    <div class="status-message">Blockchain is valid</div>
+                </div>
+                
+                <div id="infoPanel">
+                    <h3>Blockchain Info</h3>
+                    <div class="info-item">
+                        <span class="info-label">Total Records:</span>
+                        <span class="info-value" id="totalBlocks">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Last Entry:</span>
+                        <span class="info-value" id="latestBlock">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value" id="chainStatus">Valid</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Last Modified:</span>
+                        <span class="info-value" id="lastModified">-</span>
+                    </div>
+                </div>
+
+                <div class="tutorial">
+                    <h3>How It Works</h3>
+                    <ol>
+                        <li>Each grade is stored in a "block"</li>
+                        <li>Blocks are cryptographically linked together</li>
+                        <li>If a grade is changed, the hash becomes invalid</li>
+                        <li>The Validate button checks for tampering</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+    <script src="blockchain.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
